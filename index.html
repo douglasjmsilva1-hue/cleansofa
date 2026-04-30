@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CleanSofa Algarve — Limpeza Profissional de Estofados</title>
+<meta name="description" content="Limpeza profissional de sofás, colchões e automóveis em todo o Algarve. Faro, Albufeira, Lagos, Portimão, Tavira e mais. Orçamento grátis via WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:#faf8f4;color:#1a1a18;overflow-x:hidden}
+:root{--green:#1f3d2b;--gold:#b8904a;--gold-light:#e8c07a}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(250,248,244,0.97);backdrop-filter:blur(10px);border-bottom:1px solid #e8e2d6;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--green);cursor:pointer;display:flex;align-items:baseline;gap:6px}
+.logo span{color:var(--gold)}
+.logo small{font-size:0.75rem;font-weight:400;color:#999;font-family:'DM Sans',sans-serif}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:0.88rem;font-weight:500;color:#555;cursor:pointer;text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--green)}
+.btn-wa{background:#25d366;color:#fff;border:none;border-radius:24px;padding:9px 20px;font-size:0.85rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:6px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#1f3d2b 0%,#2d5a3e 45%,#1a3328 100%);padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden;min-height:92vh;display:flex;align-items:center;justify-content:center}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(184,144,74,0.18) 0%,transparent 60%)}
+.hero-content{position:relative;z-index:2;max-width:800px}
+.hero-badge{display:inline-block;background:rgba(232,192,122,0.2);border:1px solid rgba(232,192,122,0.4);color:#e8c07a;padding:6px 18px;border-radius:20px;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.5rem}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,7vw,5rem);font-weight:700;color:#fff;line-height:1.1;margin-bottom:1.2rem}
+.hero h1 span{color:#e8c07a}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,0.72);max-width:560px;margin:0 auto 2.5rem;line-height:1.75;font-weight:300}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:#fff;border:none;border-radius:30px;padding:13px 30px;font-size:0.95rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.btn-primary:hover{background:#a07a3a;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.4);border-radius:30px;padding:11px 26px;font-size:0.95rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.btn-outline:hover{background:rgba(255,255,255,0.08)}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:4rem;flex-wrap:wrap}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:#e8c07a;display:block}
+.stat-label{font-size:0.72rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.06em}
+
+/* ZONES */
+.zones-strip{background:var(--green);padding:0.85rem 2rem;text-align:center}
+.zones-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:0.5rem;flex-wrap:wrap}
+.zones-label{color:#e8c07a;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-right:4px}
+.zone-pill{background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.85);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:3px 12px;font-size:0.72rem;font-weight:500}
+
+/* SECTIONS */
+.section{padding:5rem 2rem;max-width:1100px;margin:0 auto}
+.section-bg{background:#faf8f4}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--green);text-align:center;margin-bottom:0.5rem}
+.section-sub{text-align:center;color:#777;font-size:0.95rem;margin-bottom:3rem;font-weight:300}
+.accent{color:var(--gold)}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.service-card{background:#fff;border:1px solid #e8e2d6;border-radius:16px;padding:1.5rem;position:relative;transition:all 0.25s}
+.service-card:hover{box-shadow:0 6px 24px rgba(0,0,0,0.09);transform:translateY(-2px)}
+.service-card.popular{border:2px solid var(--gold);box-shadow:0 4px 20px rgba(184,144,74,0.12)}
+.popular-badge{position:absolute;top:-10px;right:16px;background:var(--gold);color:#fff;font-size:0.68rem;font-weight:700;padding:4px 12px;border-radius:10px;text-transform:uppercase;letter-spacing:0.05em}
+.service-icon{font-size:1.8rem;margin-bottom:0.75rem;display:block}
+.service-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--green);margin-bottom:0.3rem}
+.service-desc{font-size:0.83rem;color:#888;line-height:1.55;margin-bottom:1rem}
+.service-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f0ece4;padding-top:0.75rem}
+.service-price{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--gold)}
+.service-time{font-size:0.75rem;color:#aaa;margin-top:2px}
+.book-btn{background:var(--green);color:#fff;border:none;border-radius:20px;padding:7px 16px;font-size:0.78rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.book-btn:hover{background:#2d5a3e}
+.hotel-banner{background:linear-gradient(135deg,var(--green),#2d5a3e);border-radius:16px;padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+.hotel-title{color:#e8c07a;font-weight:700;font-size:1rem}
+.hotel-sub{color:rgba(255,255,255,0.65);font-size:0.83rem;margin-top:3px}
+
+/* HOW IT WORKS */
+.how-section{background:var(--green);padding:5rem 2rem}
+.how-inner{max-width:1100px;margin:0 auto;text-align:center}
+.how-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:#fff;margin-bottom:0.5rem}
+.how-sub{color:rgba(255,255,255,0.55);margin-bottom:3rem;font-size:0.95rem}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1.5rem}
+.step{padding:1.5rem 1rem;text-align:center}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:#e8c07a;display:block;line-height:1;margin-bottom:0.75rem}
+.step-title{font-weight:600;color:#fff;margin-bottom:0.4rem;font-size:0.95rem}
+.step-desc{font-size:0.8rem;color:rgba(255,255,255,0.5);line-height:1.65}
+
+/* REVIEWS */
+.reviews-section{background:#f5f0e8;padding:5rem 2rem}
+.reviews-inner{max-width:1100px;margin:0 auto}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.review-card{background:#fff;border:1px solid #e8e2d6;border-radius:16px;padding:1.5rem}
+.stars{color:var(--gold);font-size:1rem;margin-bottom:0.75rem}
+.review-text{color:#555;font-size:0.88rem;line-height:1.75;font-style:italic;margin-bottom:1rem}
+.reviewer{font-size:0.82rem;font-weight:700;color:var(--green)}
+.review-loc{font-size:0.75rem;color:#aaa}
+.review-loc span{display:inline-block;background:#f0f7f3;color:var(--green);border-radius:10px;padding:1px 8px;font-size:0.68rem;font-weight:600;margin-left:4px}
+
+/* CONTACT */
+.contact-section{background:#fff;padding:5rem 2rem}
+.contact-inner{max-width:900px;margin:0 auto;text-align:center}
+.contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;margin-top:2.5rem}
+.contact-card{background:#faf8f4;border:1px solid #e8e2d6;border-radius:16px;padding:2rem 1.5rem;cursor:pointer;transition:all 0.2s;text-decoration:none;display:block}
+.contact-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 4px 16px rgba(184,144,74,0.1)}
+.contact-icon{font-size:2rem;margin-bottom:0.75rem;display:block}
+.contact-title{font-weight:700;font-size:1rem;color:var(--green);margin-bottom:0.3rem}
+.contact-sub{font-size:0.82rem;color:#999}
+.contact-action{font-size:0.78rem;font-weight:600;margin-top:6px}
+
+/* FOOTER */
+footer{background:#111a14;color:rgba(255,255,255,0.55);padding:2.5rem 2rem;text-align:center}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:0.5rem}
+.footer-logo span{color:var(--gold)}
+.footer-text{font-size:0.8rem;line-height:1.9}
+.footer-towns{font-size:0.72rem;color:rgba(255,255,255,0.3);margin-top:6px}
+
+/* FLOATS */
+.wa-float{position:fixed;bottom:24px;left:24px;z-index:200;background:#25d366;color:#fff;border:none;border-radius:50%;width:52px;height:52px;font-size:1.4rem;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,0.4);transition:transform 0.2s}
+.wa-float:hover{transform:scale(1.08)}
+.chat-btn{position:fixed;bottom:24px;right:24px;z-index:200;background:linear-gradient(135deg,#1f3d2b,#2d5a3e);color:#fff;border:none;border-radius:50px;padding:13px 22px;font-size:0.88rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;font-family:'DM Sans',sans-serif;box-shadow:0 4px 20px rgba(31,61,43,0.4)}
+.chat-badge{background:#e8c07a;color:#1f3d2b;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:800}
+
+/* CHAT */
+.chat-window{position:fixed;bottom:80px;right:24px;z-index:199;width:min(380px,calc(100vw - 48px));background:#fff;border-radius:20px;box-shadow:0 12px 48px rgba(0,0,0,0.22);overflow:hidden;display:flex;flex-direction:column;height:520px}
+.chat-header{background:linear-gradient(135deg,#1f3d2b,#2d5a3e);padding:1rem 1.25rem;display:flex;align-items:center;gap:10px}
+.chat-avatar{width:38px;height:38px;border-radius:50%;background:rgba(232,192,122,0.3);display:flex;align-items:center;justify-content:center;font-size:1.2rem;border:2px solid rgba(232,192,122,0.5);flex-shrink:0}
+.chat-agent-name{font-weight:700;color:#fff;font-size:0.92rem;display:block}
+.chat-status{font-size:0.72rem;color:rgba(255,255,255,0.62);display:flex;align-items:center;gap:5px}
+.dot-green{width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block}
+.chat-close{background:none;border:none;color:rgba(255,255,255,0.7);font-size:1.3rem;cursor:pointer;margin-left:auto;padding:4px}
+.chat-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:0.75rem;background:#faf8f4}
+.msg-assistant{align-self:flex-start;background:#fff;border:1px solid #e8e2d6;border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:82%;font-size:0.85rem;color:#333;line-height:1.65}
+.msg-user{align-self:flex-end;background:var(--green);border-radius:16px 16px 4px 16px;padding:10px 14px;max-width:82%;font-size:0.85rem;color:#fff;line-height:1.65}
+.typing{align-self:flex-start;background:#fff;border:1px solid #e8e2d6;border-radius:16px;padding:10px 16px;font-size:0.8rem;color:#aaa}
+.chat-input-row{display:flex;gap:8px;padding:0.75rem;border-top:1px solid #e8e2d6;background:#fff}
+.chat-input{flex:1;border:1px solid #ddd;border-radius:20px;padding:9px 16px;font-size:0.85rem;outline:none;font-family:'DM Sans',sans-serif;color:#333}
+.chat-input:focus{border-color:var(--gold)}
+.chat-send{background:var(--gold);border:none;border-radius:50%;width:38px;height:38px;cursor:pointer;color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+@media(max-width:640px){
+  .nav-links{display:none}
+  .hero{min-height:auto;padding:4rem 1.25rem 3rem}
+  .hero-stats{gap:1.5rem}
+  .section{padding:3.5rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo" onclick="scrollTo2('inicio')">
+    Clean<span>Sofa</span><small>Algarve</small>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="scrollTo2('servicos')">Serviços</a></li>
+    <li><a onclick="scrollTo2('como-funciona')">Como Funciona</a></li>
+    <li><a onclick="scrollTo2('avaliacoes')">Avaliações</a></li>
+    <li><a onclick="scrollTo2('contacto')">Contacto</a></li>
+  </ul>
+  <button class="btn-wa" onclick="openWa()">📱 WhatsApp</button>
+</nav>
+
+<!-- HERO -->
+<section id="inicio" class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">☀️ Serviço Premium no Algarve</div>
+    <h1>O seu estofado <span>impecável</span><br>em todo o Algarve</h1>
+    <p class="hero-sub">Limpeza profissional de sofás, colchões e automóveis em Faro, Albufeira, Lagos, Portimão, Tavira e toda a região do Algarve. Produtos ecológicos e garantia total.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollTo2('servicos')">Ver Serviços & Preços</button>
+      <button class="btn-outline" onclick="openWa()">Pedir Orçamento</button>
+    </div>
+    <div class="hero-stats">
+      <div><span class="stat-num">800+</span><span class="stat-label">Clientes no Algarve</span></div>
+      <div><span class="stat-num">100%</span><span class="stat-label">Garantia</span></div>
+      <div><span class="stat-num">16</span><span class="stat-label">Concelhos</span></div>
+      <div><span class="stat-num">4.9★</span><span class="stat-label">Google</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONES -->
+<div class="zones-strip">
+  <div class="zones-inner">
+    <span class="zones-label">📍 Zonas:</span>
+    <span class="zone-pill">Faro</span>
+    <span class="zone-pill">Albufeira</span>
+    <span class="zone-pill">Lagos</span>
+    <span class="zone-pill">Portimão</span>
+    <span class="zone-pill">Tavira</span>
+    <span class="zone-pill">Loulé</span>
+    <span class="zone-pill">Olhão</span>
+    <span class="zone-pill">Quarteira</span>
+    <span class="zone-pill">Vilamoura</span>
+    <span class="zone-pill">Silves</span>
+    <span class="zone-pill">Lagoa</span>
+    <span class="zone-pill">Sagres</span>
+    <span class="zone-pill">Armação de Pêra</span>
+    <span class="zone-pill">V.R. Sto António</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div id="servicos" class="section-bg">
+  <div class="section">
+    <h2 class="section-title">Os Nossos <span class="accent">Serviços</span></h2>
+    <p class="section-sub">Preços transparentes, sem surpresas. Deslocação gratuita em toda a região do Algarve.</p>
+    <div class="services-grid" id="services-grid"></div>
+    <div class="hotel-banner">
+      <div>
+        <div class="hotel-title">🏨 Também servimos hotéis e alojamentos locais!</div>
+        <div class="hotel-sub">Soluções para unidades turísticas em todo o Algarve. Peça orçamento especial.</div>
+      </div>
+      <button class="btn-primary" onclick="openWa()">Saber Mais</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div id="como-funciona" class="how-section">
+  <div class="how-inner">
+    <h2 class="how-title">Como <span style="color:#e8c07a">Funciona</span></h2>
+    <p class="how-sub">Processo simples, resultado extraordinário — em qualquer ponto do Algarve</p>
+    <div class="steps-grid">
+      <div class="step"><span class="step-num">1</span><div class="step-title">Contacte-nos</div><div class="step-desc">Via WhatsApp ou assistente Sofia — respondemos de imediato</div></div>
+      <div class="step"><span class="step-num">2</span><div class="step-title">Orçamento</div><div class="step-desc">Recebe orçamento personalizado em menos de 10 minutos</div></div>
+      <div class="step"><span class="step-num">3</span><div class="step-title">Agendamento</div><div class="step-desc">Escolhe o dia e hora que mais lhe convém no Algarve</div></div>
+      <div class="step"><span class="step-num">4</span><div class="step-title">Limpeza</div><div class="step-desc">Técnico vai ao seu domicílio em qualquer ponto do Algarve</div></div>
+      <div class="step"><span class="step-num">5</span><div class="step-title">Resultado</div><div class="step-desc">Estofados limpos, higienizados e com fragrância fresca</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div id="avaliacoes" class="reviews-section">
+  <div class="reviews-inner">
+    <h2 class="section-title">O Que Dizem os <span class="accent">Nossos Clientes</span></h2>
+    <p class="section-sub">Mais de 800 famílias e unidades turísticas do Algarve já confiam em nós</p>
+    <div class="reviews-grid">
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"Ficámos impressionados! O sofá parece novo. Técnico muito profissional e pontual. Recomendo!"</p><div class="reviewer">Ana Ferreira</div><div class="review-loc">Albufeira <span>Algarve</span></div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"O meu cão costumava deitar-se no sofá e o cheiro era horrível. Após a limpeza, ficou impecável!"</p><div class="reviewer">João Santos</div><div class="review-loc">Portimão <span>Algarve</span></div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"Fiz o colchão e o sofá ao mesmo tempo. Ótima relação qualidade-preço. Já recomendei a vários amigos!"</p><div class="reviewer">Carla Mendes</div><div class="review-loc">Lagos <span>Algarve</span></div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"Contactei pelo WhatsApp e em 10 minutos tinha orçamento. Muito prático. O trabalho foi perfeito!"</p><div class="reviewer">Rui Costa</div><div class="review-loc">Tavira <span>Algarve</span></div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"Uso o serviço para o meu alojamento local. Resultado impecável, hóspedes adoram! Parceria excelente."</p><div class="reviewer">Marta Oliveira</div><div class="review-loc">Vilamoura <span>Algarve</span></div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"Limparam os estofados do meu hotel em tempo recorde. Preço justo e resultado fantástico. Voltarei!"</p><div class="reviewer">Pedro Alves</div><div class="review-loc">Faro <span>Algarve</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contacto" class="contact-section">
+  <div class="contact-inner">
+    <h2 class="section-title">Fale <span class="accent">Connosco</span></h2>
+    <p class="section-sub">Disponíveis Seg–Sáb 8h–20h (época alta também ao Domingo). Cobrimos todo o Algarve!</p>
+    <div class="contact-cards">
+      <a class="contact-card" onclick="openWa()">
+        <span class="contact-icon">💬</span>
+        <div class="contact-title">WhatsApp</div>
+        <div class="contact-sub">+351 930 496 238</div>
+        <div class="contact-action" style="color:#25d366">Resposta imediata →</div>
+      </a>
+      <div class="contact-card" onclick="openChat()">
+        <span class="contact-icon">🤖</span>
+        <div class="contact-title">Assistente IA</div>
+        <div class="contact-sub">Sofia — sempre disponível</div>
+        <div class="contact-action" style="color:#b8904a">Conversar agora →</div>
+      </div>
+      <a class="contact-card" href="mailto:silva@cleansofa.site">
+        <span class="contact-icon">✉️</span>
+        <div class="contact-title">Email</div>
+        <div class="contact-sub">silva@cleansofa.site</div>
+        <div class="contact-action" style="color:#666">Enviar mensagem →</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Clean<span>Sofa</span> Algarve</div>
+  <div class="footer-text">
+    Limpeza profissional de estofados ao domicílio em toda a região do Algarve.<br>
+    © 2025 CleanSofa Algarve, Lda.
+  </div>
+  <div class="footer-towns">Faro · Albufeira · Lagos · Portimão · Tavira · Loulé · Olhão · Quarteira · Vilamoura · Silves · Lagoa · Sagres · Armação de Pêra · V.R. Sto António</div>
+</footer>
+
+<!-- WA FLOAT -->
+<button class="wa-float" onclick="openWa()" title="WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</button>
+
+<!-- CHAT BTN -->
+<button class="chat-btn" onclick="toggleChat()">
+  🤖 <span>Sofia IA</span>
+  <span class="chat-badge" id="chat-badge">1</span>
+</button>
+
+<!-- CHAT WINDOW -->
+<div class="chat-window" id="chat-window" style="display:none">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div style="flex:1">
+      <span class="chat-agent-name">Sofia — CleanSofa Algarve</span>
+      <span class="chat-status"><span class="dot-green"></span> Online agora · Algarve</span>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="msg-assistant">Olá! 👋 Sou a <strong>Sofia</strong>, assistente da CleanSofa Algarve.<br><br>Servimos toda a região:<br>📍 Faro · Albufeira · Lagos · Portimão · Tavira · Loulé · Olhão · e mais!<br><br>Em que cidade do Algarve se encontra? Posso fazer um orçamento imediato!</div>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chat-input" placeholder="Escreva a sua mensagem..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button class="chat-send" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<script>
+// SERVICES
+const SERVICES=[
+  {icon:"🛋️",name:"Sofá (2 lugares)",desc:"Limpeza profunda com extração de sujidade e bactérias",price:"49€",time:"1–2h",popular:false},
+  {icon:"🛋️",name:"Sofá (3 lugares)",desc:"Limpeza profunda com extração de sujidade e bactérias",price:"65€",time:"2h",popular:true},
+  {icon:"🪑",name:"Cadeira/Poltrona",desc:"Limpeza individual de cadeiras e poltronas",price:"25€",time:"45min",popular:false},
+  {icon:"🛏️",name:"Colchão Solteiro",desc:"Higienização e remoção de ácaros",price:"55€",time:"1–2h",popular:false},
+  {icon:"🛏️",name:"Colchão Casal",desc:"Higienização e remoção de ácaros",price:"75€",time:"2h",popular:false},
+  {icon:"🚗",name:"Interior Automóvel",desc:"Limpeza de bancos, tapetes e tecto interior",price:"89€",time:"2–3h",popular:false},
+  {icon:"🪑",name:"Pack 4 Cadeiras",desc:"Cadeiras de escritório — preço unitário €18",price:"60€",time:"2h",popular:false},
+  {icon:"🏠",name:"Pack Habitação",desc:"Sofá 3L + Poltrona + Colchão casal — solução completa",price:"189€",time:"4–5h",popular:true},
+];
+const grid=document.getElementById('services-grid');
+SERVICES.forEach(s=>{
+  const d=document.createElement('div');
+  d.className='service-card'+(s.popular?' popular':'');
+  d.innerHTML=(s.popular?'<span class="popular-badge">⭐ Mais Popular</span>':'')+
+    `<span class="service-icon">${s.icon}</span>
+    <div class="service-name">${s.name}</div>
+    <div class="service-desc">${s.desc}</div>
+    <div class="service-footer">
+      <div><span class="service-price">${s.price}</span><br><span class="service-time">⏱ ${s.time}</span></div>
+      <button class="book-btn" onclick="openWa()">Reservar</button>
+    </div>`;
+  grid.appendChild(d);
+});
+
+// HELPERS
+function scrollTo2(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+function openWa(){window.open('https://wa.me/351930496238?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20vossos%20servi%C3%A7os%20no%20Algarve.','_blank')}
+
+// CHAT
+let chatOpen=false;
+const chatHistory=[];
+const SYSTEM=`Você é a Sofia, assistente virtual da CleanSofa Algarve. Responda SEMPRE em português europeu. Seja simpática e profissional. ÁREA DE SERVIÇO: apenas o Algarve (Faro, Albufeira, Lagos, Portimão, Tavira, Loulé, Olhão, Quarteira, Vilamoura, Silves, Lagoa, Sagres, Armação de Pêra, Vila Real de Santo António). Se alguém for de fora do Algarve, informe que só operamos no Algarve. Pergunte sempre em que cidade do Algarve o cliente está. Preços: sofá 2L=49€, 3L=65€, poltrona=25€, colchão solteiro=55€, casal=75€, automóvel=89€, pack 4 cadeiras=60€, pack habitação=189€. Deslocação gratuita em todo o Algarve. Servimos hotéis e alojamentos locais. WhatsApp: +351 930 496 238. Email: silva@cleansofa.site. Incentive reservas via WhatsApp. Máximo 3 parágrafos por resposta.`;
+
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('chat-window').style.display=chatOpen?'flex':'none';
+  document.getElementById('chat-badge').style.display=chatOpen?'none':'flex';
+  if(chatOpen)document.getElementById('chat-input').focus();
+}
+function openChat(){if(!chatOpen)toggleChat()}
+
+async function sendMsg(){
+  const input=document.getElementById('chat-input');
+  const txt=input.value.trim();
+  if(!txt)return;
+  input.value='';
+  appendMsg('user',txt);
+  chatHistory.push({role:'user',content:txt});
+  const typing=document.createElement('div');
+  typing.className='typing';typing.id='typing-indicator';
+  typing.innerHTML='Sofia está a escrever <span style="letter-spacing:2px">•••</span>';
+  document.getElementById('chat-messages').appendChild(typing);
+  scrollChat();
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'x-api-key': typeof process !== 'undefined' && process.env ? (process.env.REACT_APP_ANTHROPIC_KEY||'') : (window.ANTHROPIC_KEY||''),
+        'anthropic-version':'2023-06-01',
+        'anthropic-dangerous-direct-browser-access':'true'
+      },
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYSTEM,messages:chatHistory})
+    });
+    const d=await r.json();
+    const reply=d.content?.[0]?.text||'Desculpe, ocorreu um erro. Por favor contacte-nos via WhatsApp: +351 930 496 238';
+    chatHistory.push({role:'assistant',content:reply});
+    document.getElementById('typing-indicator')?.remove();
+    appendMsg('assistant',reply);
+  }catch{
+    document.getElementById('typing-indicator')?.remove();
+    appendMsg('assistant','Desculpe, erro de ligação. Contacte-nos via WhatsApp: +351 930 496 238 📱');
+  }
+}
+
+function appendMsg(role,text){
+  const div=document.createElement('div');
+  div.className=role==='assistant'?'msg-assistant':'msg-user';
+  div.innerHTML=text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+  document.getElementById('chat-messages').appendChild(div);
+  scrollChat();
+}
+function scrollChat(){
+  const c=document.getElementById('chat-messages');
+  c.scrollTop=c.scrollHeight;
+}
+</script>
+</body>
+</html>
