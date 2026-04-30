@@ -15,27 +15,52 @@ Faro · Albufeira · Lagos · Portimão · Tavira · Loulé · Olhão · e mais!
 
 Em que cidade do Algarve se encontra?`;
 
+interface LocalMessage {
+  id: string;
+  role: "user" | "assistant";
+  text: string;
+}
+
 export function ChatWidget() {
   const [chatOpen, setChatOpen] = useState(false);
   const [input, setInput] = useState("");
   const chatEndRef = useRef<HTMLDivElement>(null);
 
+  // Store messages locally to include initial greeting
+  const [localMessages, setLocalMessages] = useState<LocalMessage[]>([
+    { id: "initial", role: "assistant", text: INITIAL_MESSAGE },
+  ]);
+
   const { messages, sendMessage, status } = useChat({
     transport: new DefaultChatTransport({ api: "/api/chat" }),
-    initialMessages: [
-      {
-        id: "initial",
-        role: "assistant",
-        parts: [{ type: "text", text: INITIAL_MESSAGE }],
-      },
-    ],
   });
+
+  // Sync AI SDK messages with local messages
+  useEffect(() => {
+    if (messages.length > 0) {
+      const aiMessages: LocalMessage[] = messages.map((m) => ({
+        id: m.id,
+        role: m.role as "user" | "assistant",
+        text:
+          m.parts
+            ?.filter(
+              (p): p is { type: "text"; text: string } => p.type === "text"
+            )
+            .map((p) => p.text)
+            .join("") || "",
+      }));
+      setLocalMessages([
+        { id: "initial", role: "assistant", text: INITIAL_MESSAGE },
+        ...aiMessages,
+      ]);
+    }
+  }, [messages]);
 
   const isLoading = status === "streaming" || status === "submitted";
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, [localMessages]);
 
   // Listen for custom event to open chat
   useEffect(() => {
@@ -62,16 +87,7 @@ export function ChatWidget() {
     });
   };
 
-  const getMessageText = (message: (typeof messages)[0]): string => {
-    return (
-      message.parts
-        ?.filter(
-          (p): p is { type: "text"; text: string } => p.type === "text"
-        )
-        .map((p) => p.text)
-        .join("") || ""
-    );
-  };
+
 
   return (
     <>
@@ -224,7 +240,7 @@ export function ChatWidget() {
               background: "#faf8f4",
             }}
           >
-            {messages.map((m) => (
+            {localMessages.map((m) => (
               <div
                 key={m.id}
                 style={
@@ -252,7 +268,7 @@ export function ChatWidget() {
                       }
                 }
               >
-                {renderMessage(getMessageText(m))}
+                {renderMessage(m.text)}
               </div>
             ))}
             {isLoading && (
